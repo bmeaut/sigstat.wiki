@@ -17,6 +17,10 @@ class MySignature : Signature
             get { return GetFeature(MyFeatures.Binarized); } 
             set { SetFeature(MyFeatures.Binarized, value); }
       }
+      public bool[,] Skeleton { 
+            get { return GetFeature(MyFeatures.Skeleton); } 
+            set { SetFeature(MyFeatures.Skeleton, value); }
+      }
       public List<double> Tangent { 
             get { return GetFeature(MyFeatures.Tangent); } 
             set { SetFeature(MyFeatures.Tangent, value); }
@@ -47,7 +51,7 @@ class MySignature : Signature
 
 * Pipeline usage
 ```C#
-      var pipeline1= new SequentialTransformPipeline
+      var pipeline1 = new SequentialTransformPipeline
       {
           new ParallelTransformPipeline
           {
@@ -62,7 +66,7 @@ class MySignature : Signature
 * Advanced Pipeline usage: Markers and IO rewiring
 ```C#
       var timer1 = FeatureDescriptor<DateTime>.Descriptor("Timer1");
-      var pipeline2= new SequentialTransformPipeline
+      var pipeline2 = new SequentialTransformPipeline
       {
           new TimeMarkerStart().Output(timer1),
           new RealisticImageGenerator(1280, 720),
