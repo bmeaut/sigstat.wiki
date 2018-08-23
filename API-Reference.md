@@ -1,4 +1,4 @@
-# SigStat API Reference
+# SigStat.Common
 
 <table>
 <tbody>
@@ -80,6 +80,14 @@
 </tr>
 <tr>
 <td><a href="#timemarkerstop">TimeMarkerStop</a></td>
+<td><a href="#signature">Signature</a></td>
+</tr>
+<tr>
+<td><a href="#signer">Signer</a></td>
+<td><a href="#addconst">AddConst</a></td>
+</tr>
+<tr>
+<td><a href="#addvector">AddVector</a></td>
 <td><a href="#approximateonlinefeatures">ApproximateOnlineFeatures</a></td>
 </tr>
 <tr>
@@ -88,6 +96,10 @@
 </tr>
 <tr>
 <td><a href="#binaryrasterizer">BinaryRasterizer</a></td>
+<td><a href="#centroidextraction">CentroidExtraction</a></td>
+</tr>
+<tr>
+<td><a href="#centroidtranslate">CentroidTranslate</a></td>
 <td><a href="#componentextraction">ComponentExtraction</a></td>
 </tr>
 <tr>
@@ -96,42 +108,30 @@
 </tr>
 <tr>
 <td><a href="#endpointextraction">EndpointExtraction</a></td>
-<td><a href="#hscpthinning">HSCPThinning</a></td>
+<td><a href="#extrema">Extrema</a></td>
 </tr>
 <tr>
+<td><a href="#hscpthinning">HSCPThinning</a></td>
 <td><a href="#imagegenerator">ImageGenerator</a></td>
+</tr>
+<tr>
+<td><a href="#map">Map</a></td>
+<td><a href="#multiply">Multiply</a></td>
+</tr>
+<tr>
+<td><a href="#normalize">Normalize</a></td>
 <td><a href="#onepixelthinning">OnePixelThinning</a></td>
 </tr>
 <tr>
 <td><a href="#realisticimagegenerator">RealisticImageGenerator</a></td>
-<td><a href="#trim">Trim</a></td>
-</tr>
-<tr>
-<td><a href="#signature">Signature</a></td>
-<td><a href="#signer">Signer</a></td>
-</tr>
-<tr>
-<td><a href="#addconst">AddConst</a></td>
-<td><a href="#addvector">AddVector</a></td>
-</tr>
-<tr>
-<td><a href="#centroidextraction">CentroidExtraction</a></td>
-<td><a href="#centroidtranslate">CentroidTranslate</a></td>
-</tr>
-<tr>
-<td><a href="#extrema">Extrema</a></td>
-<td><a href="#map">Map</a></td>
-</tr>
-<tr>
-<td><a href="#multiply">Multiply</a></td>
-<td><a href="#normalize">Normalize</a></td>
-</tr>
-<tr>
 <td><a href="#tangentextraction">TangentExtraction</a></td>
-<td><a href="#timereset">TimeReset</a></td>
 </tr>
 <tr>
+<td><a href="#timereset">TimeReset</a></td>
 <td><a href="#translate">Translate</a></td>
+</tr>
+<tr>
+<td><a href="#trim">Trim</a></td>
 <td><a href="#vector">Vector</a></td>
 </tr>
 </tbody>
@@ -1341,308 +1341,6 @@ Stops a timer to measure completion time of previous transforms.
 ### Transform(SigStat.Common.Signature)
 
 
-## ApproximateOnlineFeatures
-
-init Pressure, Altitude, Azimuth features with default values. 
-Default Pipeline Output: Features.Pressure, Features.Altitude, Features.Azimuth
-
-
-### Constructor
-
-Initializes a new instance of the <a href="#approximateonlinefeatures">ApproximateOnlineFeatures</a> class.
-
-### Transform(SigStat.Common.Signature)
-
-
-## Binarization
-
-Generates a binary raster version of the input image with the iterative threshold method. 
-Pipeline Input type: Image{Rgba32}
-
-Default Pipeline Output: (bool[,]) Binarized
-
-
-### Constructor
-
-Initializes a new instance of the <a href="#binarization">Binarization</a> class with default settings: Iterative threshold and <a href="#binarization.foregroundtype.dark">Binarization.ForegroundType.Dark</a>.
-
-### Constructor(foregroundType, binThreshold)
-
-Initializes a new instance of the <a href="#binarization">Binarization</a> class with specified settings.
-
-| Name | Description |
-| ---- | ----------- |
-| foregroundType | *SigStat.Common.PipelineItems.Transforms.Binarization.ForegroundType*<br> |
-| binThreshold | *System.Nullable{System.Double}*<br>Use this threshold value instead of iteratively calculating it. Range from 0 to 1 |
-
-
-## ForegroundType
-
-Represents the type of the input image.
-
-### Bright
-
-Foreground is brighter than background. (for non-signature images)
-
-### Dark
-
-(default) Foreground is darker than background. (eg. ink on paper)
-
-### SigStat.Common.PipelineItems.Transforms.Binarization.IterativeThreshold(image, maxError)
-
-http://accord-framework.net/docs/html/T_Accord_Imaging_Filters_IterativeThreshold.htm
-
-| Name | Description |
-| ---- | ----------- |
-| image | *SixLabors.ImageSharp.Image{SixLabors.ImageSharp.PixelFormats.Rgba32}*<br> |
-| maxError | *System.Double*<br>pl 0.008 |
-
-#### Returns
-
-
-
-### SigStat.Common.PipelineItems.Transforms.Binarization.Level(c)
-
-Extracts the brightness of the input color. Ranges from 0.0 to 1.0
-
-| Name | Description |
-| ---- | ----------- |
-| c | *SixLabors.ImageSharp.PixelFormats.Rgba32*<br> |
-
-#### Returns
-
-
-
-### SigStat.Common.PipelineItems.Transforms.Binarization.Transform(SigStat.Common.Signature)
-
-
-## BinaryRasterizer
-
-Converts standard features to a binary raster. 
-Default Pipeline Input: Standard <a href="#sigstat.common.features">SigStat.Common.Features</a>
-
-Default Pipeline Output: (bool[,]) Binarized
-
-
-### Constructor(resolutionX, resolutionY, penWidth)
-
-Initializes a new instance of the <a href="#binaryrasterizer">BinaryRasterizer</a> class with specified raster size and pen width.
-
-| Name | Description |
-| ---- | ----------- |
-| resolutionX | *System.Int32*<br>Raster width. |
-| resolutionY | *System.Int32*<br>Raster height. |
-| penWidth | *System.Single*<br> |
-
-### Transform(SigStat.Common.Signature)
-
-
-## ComponentExtraction
-
-Extracts unsorted components by tracing through the binary Skeleton raster. 
-Default Pipeline Input: (bool[,]) Skeleton, (List{Point}) EndPoints, (List{Point}) CrossingPoints
-
-Default Pipeline Output: (List{List{PointF}}) Components
-
-
-### Constructor(samplingResolution)
-
-Initializes a new instance of the <a href="#componentextraction">ComponentExtraction</a> class with specified sampling resolution.
-
-| Name | Description |
-| ---- | ----------- |
-| samplingResolution | *System.Int32*<br>Steps to trace before a new point is sampled. Smaller values result in a more precise tracing. Provide a positive value. |
-
-### SplitCrossings(crs)
-
-Unite crossingpoints into crossings (list of its endpoints), and split all crossings into neighbouring endpoints.
-
-| Name | Description |
-| ---- | ----------- |
-| crs | *System.Collections.Generic.List{System.Drawing.Point}*<br>List of crossingpoints |
-
-#### Returns
-
-List of crossings (1 crossing: List of endpoints)
-
-### Trace(endPoints)
-
-lekoveti a szakaszokat. Ebbe mar ne legyenek crossingpointok
-
-| Name | Description |
-| ---- | ----------- |
-| endPoints | *System.Collections.Generic.List{System.Drawing.Point}*<br> |
-
-#### Returns
-
-List of sections
-
-### Transform(SigStat.Common.Signature)
-
-
-## ComponentSorter
-
-Sorts Component order by comparing each starting X value, and finding nearest components. 
-Default Pipeline Input: (bool[,]) Components
-
-Default Pipeline Output: (bool[,]) Components
-
-
-### Constructor
-
-Initializes a new instance of the <a href="#componentsorter">ComponentSorter</a> class.
-
-### Distance(System.Collections.Generic.List{System.Drawing.PointF},System.Collections.Generic.List{System.Drawing.PointF})
-
-Calculates distance between two components by comparing last and first points. Components that are left behind are in advantage.
-
-### Transform(SigStat.Common.Signature)
-
-
-## ComponentsToFeatures
-
-Extracts standard <a href="#sigstat.common.features">SigStat.Common.Features</a> from sorted Components. 
-Default Pipeline Input: (bool[,]) Components
-
-Default Pipeline Output: X, Y, Button <a href="#sigstat.common.features">SigStat.Common.Features</a>
-
-
-### Constructor
-
-Initializes a new instance of the <a href="#componentstofeatures">ComponentsToFeatures</a> class.
-
-### Transform(SigStat.Common.Signature)
-
-
-## EndpointExtraction
-
-Extracts EndPoints and CrossingPoints from Skeleton. 
-Default Pipeline Input: (bool[,]) Skeleton
-
-Default Pipeline Output: (List{Point}) EndPoints, (List{Point}) CrossingPoints
-
-
-### Constructor
-
-Initializes a new instance of the <a href="#endpointextraction">EndpointExtraction</a> class.
-
-### Transform(SigStat.Common.Signature)
-
-
-## HSCPThinning
-
-Iteratively thins the input binary raster with the <a href="#sigstat.common.algorithms.hscpthinningstep">SigStat.Common.Algorithms.HSCPThinningStep</a> algorithm. 
-Pipeline Input type: bool[,]
-
-Default Pipeline Output: (bool[,]) HSCPThinningResult
-
-
-### Constructor
-
-Initializes a new instance of the <a href="#hscpthinning">HSCPThinning</a> class.
-
-### Transform(SigStat.Common.Signature)
-
-
-## ImageGenerator
-
-Generates an image feature out of a binary raster. Optionally, saves the image to a png file. Useful for debugging pipeline steps. 
-Pipeline Input type: bool[,]
-
-Default Pipeline Output: (bool[,]) Input, (Image{Rgba32}) InputImage
-
-
-### Constructor
-
-Initializes a new instance of the <a href="#imagegenerator">ImageGenerator</a> class with default settings: skip file writing, Blue ink on white paper.
-
-### Constructor(writeToFile, foregroundColor, backgroundColor)
-
-Initializes a new instance of the <a href="#imagegenerator">ImageGenerator</a> class with specified settings.
-
-| Name | Description |
-| ---- | ----------- |
-| writeToFile | *System.Boolean*<br>Whether to save the generated image into a png file. |
-| foregroundColor | *SixLabors.ImageSharp.PixelFormats.Rgba32*<br>Ink color. |
-| backgroundColor | *SixLabors.ImageSharp.PixelFormats.Rgba32*<br>Paper color. |
-
-### Constructor(writeToFile)
-
-Initializes a new instance of the <a href="#imagegenerator">ImageGenerator</a> class with default settings.
-
-| Name | Description |
-| ---- | ----------- |
-| writeToFile | *System.Boolean*<br>Whether to save the generated image into a png file. |
-
-### Transform(SigStat.Common.Signature)
-
-
-## OnePixelThinning
-
-Iteratively thins the input binary raster with the <a href="#sigstat.common.algorithms.onepixelthinningstep">SigStat.Common.Algorithms.OnePixelThinningStep</a> algorithm. 
-Pipeline Input type: bool[,]
-
-Default Pipeline Output: (bool[,]) OnePixelThinningResult
-
-
-### Constructor
-
-Initializes a new instance of the <a href="#onepixelthinning">OnePixelThinning</a> class.
-
-### Transform(SigStat.Common.Signature)
-
-
-## RealisticImageGenerator
-
-Generates a realistic looking image of the Signature based on standard features. Uses blue ink and white paper. It does NOT save the image to file. 
-Default Pipeline Input: X, Y, Button, Pressure, Azimuth, Altitude <a href="#sigstat.common.features">SigStat.Common.Features</a>
-
-Default Pipeline Output: <a href="#sigstat.common.features.image">SigStat.Common.Features.Image</a>
-
-
-### Constructor(resolutionX, resolutionY)
-
-Initializes a new instance of the <a href="#realisticimagegenerator">RealisticImageGenerator</a> class with specified settings.
-
-| Name | Description |
-| ---- | ----------- |
-| resolutionX | *System.Int32*<br>Output image width. |
-| resolutionY | *System.Int32*<br>Output image height. |
-
-### Lerp(t0, t1, t)
-
-Basic linear interpolation
-
-| Name | Description |
-| ---- | ----------- |
-| t0 | *System.Single*<br> |
-| t1 | *System.Single*<br> |
-| t | *System.Single*<br>0.0f to 1.0f |
-
-#### Returns
-
-
-
-### Transform(SigStat.Common.Signature)
-
-
-## Trim
-
-Trims unnecessary empty space from a binary raster. 
-Pipeline Input type: bool[,]
-
-Default Pipeline Output: (bool[,]) Trimmed
-
-
-### Constructor(framewidth)
-
-| Name | Description |
-| ---- | ----------- |
-| framewidth | *System.Int32*<br>Leave a border around the trimmed area. framewidth > 0 |
-
-### Transform(SigStat.Common.Signature)
-
-
 ## Signature
 
 Represents a signature as a collection of features, containing the data that flows in the pipeline.
@@ -1800,6 +1498,102 @@ Initializes a new instance of the <a href="#addvector">AddVector</a> class with 
 ### Transform(SigStat.Common.Signature)
 
 
+## ApproximateOnlineFeatures
+
+init Pressure, Altitude, Azimuth features with default values. 
+Default Pipeline Output: Features.Pressure, Features.Altitude, Features.Azimuth
+
+
+### Constructor
+
+Initializes a new instance of the <a href="#approximateonlinefeatures">ApproximateOnlineFeatures</a> class.
+
+### Transform(SigStat.Common.Signature)
+
+
+## Binarization
+
+Generates a binary raster version of the input image with the iterative threshold method. 
+Pipeline Input type: Image{Rgba32}
+
+Default Pipeline Output: (bool[,]) Binarized
+
+
+### Constructor
+
+Initializes a new instance of the <a href="#binarization">Binarization</a> class with default settings: Iterative threshold and <a href="#binarization.foregroundtype.dark">Binarization.ForegroundType.Dark</a>.
+
+### Constructor(foregroundType, binThreshold)
+
+Initializes a new instance of the <a href="#binarization">Binarization</a> class with specified settings.
+
+| Name | Description |
+| ---- | ----------- |
+| foregroundType | *SigStat.Common.Transforms.Binarization.ForegroundType*<br> |
+| binThreshold | *System.Nullable{System.Double}*<br>Use this threshold value instead of iteratively calculating it. Range from 0 to 1 |
+
+
+## ForegroundType
+
+Represents the type of the input image.
+
+### Bright
+
+Foreground is brighter than background. (for non-signature images)
+
+### Dark
+
+(default) Foreground is darker than background. (eg. ink on paper)
+
+### SigStat.Common.Transforms.Binarization.IterativeThreshold(image, maxError)
+
+http://accord-framework.net/docs/html/T_Accord_Imaging_Filters_IterativeThreshold.htm
+
+| Name | Description |
+| ---- | ----------- |
+| image | *SixLabors.ImageSharp.Image{SixLabors.ImageSharp.PixelFormats.Rgba32}*<br> |
+| maxError | *System.Double*<br>pl 0.008 |
+
+#### Returns
+
+
+
+### SigStat.Common.Transforms.Binarization.Level(c)
+
+Extracts the brightness of the input color. Ranges from 0.0 to 1.0
+
+| Name | Description |
+| ---- | ----------- |
+| c | *SixLabors.ImageSharp.PixelFormats.Rgba32*<br> |
+
+#### Returns
+
+
+
+### SigStat.Common.Transforms.Binarization.Transform(SigStat.Common.Signature)
+
+
+## BinaryRasterizer
+
+Converts standard features to a binary raster. 
+Default Pipeline Input: Standard <a href="#sigstat.common.features">SigStat.Common.Features</a>
+
+Default Pipeline Output: (bool[,]) Binarized
+
+
+### Constructor(resolutionX, resolutionY, penWidth)
+
+Initializes a new instance of the <a href="#binaryrasterizer">BinaryRasterizer</a> class with specified raster size and pen width.
+
+| Name | Description |
+| ---- | ----------- |
+| resolutionX | *System.Int32*<br>Raster width. |
+| resolutionY | *System.Int32*<br>Raster height. |
+| penWidth | *System.Single*<br> |
+
+### Transform(SigStat.Common.Signature)
+
+
 ## CentroidExtraction
 
 Extracts the Centroid (aka. Center Of Gravity) of the input features. 
@@ -1834,6 +1628,98 @@ This is a special case of <a href="#translate">Translate</a>
 Initializes a new instance of the <a href="#centroidtranslate">CentroidTranslate</a> class.
 
 
+## ComponentExtraction
+
+Extracts unsorted components by tracing through the binary Skeleton raster. 
+Default Pipeline Input: (bool[,]) Skeleton, (List{Point}) EndPoints, (List{Point}) CrossingPoints
+
+Default Pipeline Output: (List{List{PointF}}) Components
+
+
+### Constructor(samplingResolution)
+
+Initializes a new instance of the <a href="#componentextraction">ComponentExtraction</a> class with specified sampling resolution.
+
+| Name | Description |
+| ---- | ----------- |
+| samplingResolution | *System.Int32*<br>Steps to trace before a new point is sampled. Smaller values result in a more precise tracing. Provide a positive value. |
+
+### SplitCrossings(crs)
+
+Unite crossingpoints into crossings (list of its endpoints), and split all crossings into neighbouring endpoints.
+
+| Name | Description |
+| ---- | ----------- |
+| crs | *System.Collections.Generic.List{System.Drawing.Point}*<br>List of crossingpoints |
+
+#### Returns
+
+List of crossings (1 crossing: List of endpoints)
+
+### Trace(endPoints)
+
+lekoveti a szakaszokat. Ebbe mar ne legyenek crossingpointok
+
+| Name | Description |
+| ---- | ----------- |
+| endPoints | *System.Collections.Generic.List{System.Drawing.Point}*<br> |
+
+#### Returns
+
+List of sections
+
+### Transform(SigStat.Common.Signature)
+
+
+## ComponentSorter
+
+Sorts Component order by comparing each starting X value, and finding nearest components. 
+Default Pipeline Input: (bool[,]) Components
+
+Default Pipeline Output: (bool[,]) Components
+
+
+### Constructor
+
+Initializes a new instance of the <a href="#componentsorter">ComponentSorter</a> class.
+
+### Distance(System.Collections.Generic.List{System.Drawing.PointF},System.Collections.Generic.List{System.Drawing.PointF})
+
+Calculates distance between two components by comparing last and first points. Components that are left behind are in advantage.
+
+### Transform(SigStat.Common.Signature)
+
+
+## ComponentsToFeatures
+
+Extracts standard <a href="#sigstat.common.features">SigStat.Common.Features</a> from sorted Components. 
+Default Pipeline Input: (List{List{PointF}}) Components
+
+Default Pipeline Output: X, Y, Button <a href="#sigstat.common.features">SigStat.Common.Features</a>
+
+
+### Constructor
+
+Initializes a new instance of the <a href="#componentstofeatures">ComponentsToFeatures</a> class.
+
+### Transform(SigStat.Common.Signature)
+
+
+## EndpointExtraction
+
+Extracts EndPoints and CrossingPoints from Skeleton. 
+Default Pipeline Input: (bool[,]) Skeleton
+
+Default Pipeline Output: (List{Point}) EndPoints, (List{Point}) CrossingPoints
+
+
+### Constructor
+
+Initializes a new instance of the <a href="#endpointextraction">EndpointExtraction</a> class.
+
+### Transform(SigStat.Common.Signature)
+
+
 ## Extrema
 
 Extracts minimum and maximum values of given feature. 
@@ -1847,6 +1733,54 @@ Output features are lists, containing only one value each.
 ### Constructor
 
 Initializes a new instance of the <a href="#extrema">Extrema</a> class.
+
+### Transform(SigStat.Common.Signature)
+
+
+## HSCPThinning
+
+Iteratively thins the input binary raster with the <a href="#sigstat.common.algorithms.hscpthinningstep">SigStat.Common.Algorithms.HSCPThinningStep</a> algorithm. 
+Pipeline Input type: bool[,]
+
+Default Pipeline Output: (bool[,]) HSCPThinningResult
+
+
+### Constructor
+
+Initializes a new instance of the <a href="#hscpthinning">HSCPThinning</a> class.
+
+### Transform(SigStat.Common.Signature)
+
+
+## ImageGenerator
+
+Generates an image feature out of a binary raster. Optionally, saves the image to a png file. Useful for debugging pipeline steps. 
+Pipeline Input type: bool[,]
+
+Default Pipeline Output: (bool[,]) Input, (Image{Rgba32}) InputImage
+
+
+### Constructor
+
+Initializes a new instance of the <a href="#imagegenerator">ImageGenerator</a> class with default settings: skip file writing, Blue ink on white paper.
+
+### Constructor(writeToFile, foregroundColor, backgroundColor)
+
+Initializes a new instance of the <a href="#imagegenerator">ImageGenerator</a> class with specified settings.
+
+| Name | Description |
+| ---- | ----------- |
+| writeToFile | *System.Boolean*<br>Whether to save the generated image into a png file. |
+| foregroundColor | *SixLabors.ImageSharp.PixelFormats.Rgba32*<br>Ink color. |
+| backgroundColor | *SixLabors.ImageSharp.PixelFormats.Rgba32*<br>Paper color. |
+
+### Constructor(writeToFile)
+
+Initializes a new instance of the <a href="#imagegenerator">ImageGenerator</a> class with default settings.
+
+| Name | Description |
+| ---- | ----------- |
+| writeToFile | *System.Boolean*<br>Whether to save the generated image into a png file. |
 
 ### Transform(SigStat.Common.Signature)
 
@@ -1913,6 +1847,55 @@ Initializes a new instance of the <a href="#map">Map</a> class with specified se
 ### Transform(SigStat.Common.Signature)
 
 
+## OnePixelThinning
+
+Iteratively thins the input binary raster with the <a href="#sigstat.common.algorithms.onepixelthinningstep">SigStat.Common.Algorithms.OnePixelThinningStep</a> algorithm. 
+Pipeline Input type: bool[,]
+
+Default Pipeline Output: (bool[,]) OnePixelThinningResult
+
+
+### Constructor
+
+Initializes a new instance of the <a href="#onepixelthinning">OnePixelThinning</a> class.
+
+### Transform(SigStat.Common.Signature)
+
+
+## RealisticImageGenerator
+
+Generates a realistic looking image of the Signature based on standard features. Uses blue ink and white paper. It does NOT save the image to file. 
+Default Pipeline Input: X, Y, Button, Pressure, Azimuth, Altitude <a href="#sigstat.common.features">SigStat.Common.Features</a>
+
+Default Pipeline Output: <a href="#sigstat.common.features.image">SigStat.Common.Features.Image</a>
+
+
+### Constructor(resolutionX, resolutionY)
+
+Initializes a new instance of the <a href="#realisticimagegenerator">RealisticImageGenerator</a> class with specified settings.
+
+| Name | Description |
+| ---- | ----------- |
+| resolutionX | *System.Int32*<br>Output image width. |
+| resolutionY | *System.Int32*<br>Output image height. |
+
+### Lerp(t0, t1, t)
+
+Basic linear interpolation
+
+| Name | Description |
+| ---- | ----------- |
+| t0 | *System.Single*<br> |
+| t1 | *System.Single*<br> |
+| t | *System.Single*<br>0.0f to 1.0f |
+
+#### Returns
+
+
+
+### Transform(SigStat.Common.Signature)
+
+
 ## TangentExtraction
 
 Extracts tangent values of the standard X, Y <a href="#sigstat.common.features">SigStat.Common.Features</a>
@@ -1961,6 +1944,23 @@ Default Pipeline Output: <a href="#sigstat.common.features.x">SigStat.Common.Fea
 | ---- | ----------- |
 | xAdd | *System.Double*<br>Value to translate <a href="#sigstat.common.features.x">SigStat.Common.Features.X</a> by. |
 | yAdd | *System.Double*<br>Value to translate <a href="#sigstat.common.features.y">SigStat.Common.Features.Y</a> by. |
+
+
+## Trim
+
+Trims unnecessary empty space from a binary raster. 
+Pipeline Input type: bool[,]
+
+Default Pipeline Output: (bool[,]) Trimmed
+
+
+### Constructor(framewidth)
+
+| Name | Description |
+| ---- | ----------- |
+| framewidth | *System.Int32*<br>Leave a border around the trimmed area. framewidth > 0 |
+
+### Transform(SigStat.Common.Signature)
 
 
 ## Vector
